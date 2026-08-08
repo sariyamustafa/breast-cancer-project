@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="background">
+
+    <div class="main-card">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="ribbon">🎀</div>
+
+            <h1>
+                Breast Cancer
+                <span>Prediction</span>
+            </h1>
+
+            <p>
+                Machine Learning Based Breast Cancer Prediction System
+            </p>
+
+            <div class="line"></div>
+
+            <p class="info">
+                Enter the required medical features below to generate a prediction.
+            </p>
+        </div>
+
+
+        <form action="/predict" method="POST">
+
+            <!-- Mean Features -->
+            <div class="section">
+
+                <div class="section-title">
+                    <span>🩺</span>
+                    <div>
+                        <h2>Mean Features</h2>
+                        <p>Basic measurements of the cell nuclei</p>
+                    </div>
+                </div>
+
+                <div class="grid">
+
+                    {% for i in range(10) %}
+
+                    <div class="input-box">
+                        <label>Feature {{ i + 1 }}</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="feature{{ i }}"
+                            placeholder="Enter value"
+                            required
+                        >
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Standard Error Features -->
+            <div class="section">
+
+                <div class="section-title">
+                    <span>🔬</span>
+                    <div>
+                        <h2>Standard Error Features</h2>
+                        <p>Statistical measurements of the features</p>
+                    </div>
+                </div>
+
+                <div class="grid">
+
+                    {% for i in range(10, 20) %}
+
+                    <div class="input-box">
+                        <label>Feature {{ i + 1 }}</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="feature{{ i }}"
+                            placeholder="Enter value"
+                            required
+                        >
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Worst Features -->
+            <div class="section">
+
+                <div class="section-title">
+                    <span>📊</span>
+                    <div>
+                        <h2>Worst Features</h2>
+                        <p>Largest measurements of the cell nuclei</p>
+                    </div>
+                </div>
+
+                <div class="grid">
+
+                    {% for i in range(20, 30) %}
+
+                    <div class="input-box">
+                        <label>Feature {{ i + 1 }}</label>
+                        <input
+                            type="number"
+                            step="any"
+                            name="feature{{ i }}"
+                            placeholder="Enter value"
+                            required
+                        >
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Predict Button -->
+
+            <button type="submit">
+                🎀 &nbsp; Predict
+            </button>
+
+        </form>
+
+
+        <!-- Result -->
+
+        {% if prediction %}
+
+        <div class="result">
+
+            <div class="result-icon">🎀</div>
+
+            <div>
+                <h2>Prediction Result</h2>
+
+                <p>
+                    The model prediction is:
+                    <strong>{{ prediction }}</strong>
+                </p>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="result empty">
+
+            <div class="result-icon">💗</div>
+
+            <div>
+                <h2>Prediction Result</h2>
+                <p>Your prediction will appear here.</p>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <div class="heart">💗</div>
+
+            <h3>Breast Cancer Awareness</h3>
+
+            <p>
+                Early detection and regular medical checkups are important.
+            </p>
+
+            <small>
+                This project is for educational purposes only.
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
